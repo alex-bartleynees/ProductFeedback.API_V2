@@ -48,6 +48,8 @@ spec:
                 secretKeyRef:
                   name: postgres
                   key: POSTGRES_PASSWORD
+            - name: PGDATA
+              value: "/data/pgdata"
           volumeMounts:
             - name: pgdata
               mountPath: "/data/pgdata"
