@@ -11,7 +11,7 @@ using FluentValidation;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using MinimalApi.Abstractions;
 
 using MinimalApi.Middleware;
@@ -117,8 +117,6 @@ namespace MinimalApi.Extensions
                                          .AllowAnyMethod();
                                   });
             });
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
             builder.Services.AddProblemDetails();
 
             builder.Services.AddAuthentication()

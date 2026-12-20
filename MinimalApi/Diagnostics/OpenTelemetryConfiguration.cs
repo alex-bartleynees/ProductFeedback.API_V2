@@ -30,9 +30,7 @@ namespace MinimalApi.Diagnostics
                        .AddAspNetCoreInstrumentation()
                        .AddSqlClientInstrumentation(options =>
                        {
-                           options.EnableConnectionLevelAttributes = true;
                            options.RecordException = true;
-                           options.SetDbStatementForText = true;
                        })
                         .AddSource(ApplicationsDiagnostics.ActivitySourceName)
                        .AddHttpClientInstrumentation()

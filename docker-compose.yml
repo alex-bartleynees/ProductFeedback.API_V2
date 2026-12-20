@@ -41,15 +41,16 @@ services:
     image: chrislusf/seaweedfs:latest
     container_name: seaweedfs
     ports:
-      - "9333:9333"   # Master
-      - "8080:8080"   # Volume
-      - "8333:8333"   # Filer (S3 API)
-      - "8888:8888"   # Filer UI
+      - "9333:9333" # Master
+      - "8080:8080" # Volume
+      - "8333:8333" # Filer (S3 API)
+      - "8888:8888" # Filer UI
     command: "server -s3 -dir=/data"
     volumes:
       - seaweedfs-data:/data
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:9333/cluster/status || exit 1"]
+      test:
+        ["CMD-SHELL", "curl -sf http://localhost:9333/cluster/status || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -107,7 +108,9 @@ services:
       ReverseProxy__Clusters__product-feedback-api__Destinations__destination1__Address: "http://dotnet-web-api:5185/"
       KEYCLOAK_SERVER_URL: "https://identity.alexbartleynees.com"
       OpenIdConnectOptions__ClientSecret: ${CLIENT_SECRET}
-      OpenIdConnectOptions__RedirectUri: http://localhost:4200/signin-oidc
+      OpenIdConnectOptions__RedirectUri: http://localhost:3000/signin-oidc
+      OpenIdConnectOptions__RequireHttpsMetadata: false
+      OpenIdConnectOptions__RequireSecureCookies: false
     depends_on:
       redis:
         condition: service_healthy
@@ -166,7 +169,7 @@ services:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
     ports:
-      - "3000:3000"
+      - "3001:3000"
     networks:
       - shared-network
 
